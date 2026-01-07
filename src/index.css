@@ -1,0 +1,21 @@
+@font-face {
+  font-family: "Inter" ;
+  src: url(assets/Inter-VariableFont_opsz,wght.ttf);
+}
+
+@import "tailwindcss";
+
+@theme{
+  --color-black : #131313;
+  --color-light-orange : #FFF7E8;
+  --color-mild-orange : #FFCD71;
+}
+
+*{
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body{
+  background-color: #F6F6F3;
+}
