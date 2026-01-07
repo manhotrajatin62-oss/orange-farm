@@ -1,7 +1,7 @@
 const SidebarLogo = () => {
   return (
-    <section className="h-17">
-      <div className="flex items-center gap-2 px-6 pt-4 pb-3">
+    <section className="h-17 ">
+      <div className="flex cursor-pointer items-center gap-2 px-6 pt-4 pb-3">
         
         <svg
           width="21"
