@@ -105,10 +105,10 @@ const GrowthChart = () => {
   };
 
   return (
-    <section className="rounded-2xl w-fit h-fit pt-5 px-5 bg-white text-black">
+    <section className="rounded-2xl pt-5 px-5 bg-white text-black">
       <div className="flex items-center justify-between">
         <h1 className=" pb-0 text-center text-lg font-semibold" >Growth</h1>
-        <span className="text-sm flex items-center gap-1">
+        <span className="text-sm cursor-pointer flex items-center gap-1">
           Yearly
           <CustomersDropdown/>
         </span>

@@ -60,7 +60,7 @@ const QuarterGoal = () => {
   };
 
   return (
-    <section className="relative flex h-full w-65 flex-col gap-2 overflow-hidden rounded-2xl bg-white p-5 text-black">
+    <section className="relative flex h-full grow flex-col gap-2 overflow-hidden rounded-2xl bg-white p-5 text-black">
       <h1 className="h-10 pb-0 text-center text-lg font-semibold">
         Quarter goal
       </h1>

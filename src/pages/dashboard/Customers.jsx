@@ -41,7 +41,7 @@ const Customers = () => {
       <div className="flex h-6 items-center justify-between px-6">
         <h1 className="text-lg font-semibold">Customers</h1>
 
-        <span className="text-dark-grey text-sm flex h-4 items-center gap-1">
+        <span className="text-dark-grey cursor-pointer text-sm flex h-4 items-center gap-1">
           Sort by Newest <CustomersDropdown />
         </span>
       </div>
@@ -54,15 +54,17 @@ const Customers = () => {
               return (
                 <div
                   key={item?.name}
-                  className="group hover:bg-light-orange flex h-16.5 w-full cursor-pointer items-center gap-3 rounded-2xl p-4"
+                  className="group hover:bg-light-orange flex h-16.5 w-full cursor-pointer items-center justify-between rounded-2xl p-4"
                 >
-                  <img src={item?.image} alt="customer" />
+                  <div className="flex gap-3">
+                    <img src={item?.image} alt="customer" />
 
                   <div className="flex h-8.5 w-69 flex-col items-start gap-0.5">
                     <h3 className="text-sm font-semibold">{item?.name}</h3>
                     <h4 className="text-dark-grey text-xs">
                       {item?.title}
                     </h4>
+                  </div>
                   </div>
 
                   <div className="hidden h-9 w-44 items-center gap-3 group-hover:flex">
@@ -92,7 +94,7 @@ const Customers = () => {
 
       {/* all customers button */}
       <div className="h-4 px-6">
-       <button className="flex items-center gap-1 text-sm text-dark-orange">
+       <button className="flex cursor-pointer items-center gap-1 text-sm text-dark-orange">
          All customers <RightArrow/>
        </button>
       </div>

@@ -2,6 +2,7 @@ import Card from "../../components/Card";
 import Customers from "./Customers";
 import GrowthChart from "./GrowthChart";
 import MiniCard from "./MiniCard";
+import NewDeals from "./NewDeals";
 import QuarterGoal from "./QuarterGoal";
 import TopStates from "./TopStates";
 
@@ -59,8 +60,10 @@ const Dashboard = () => {
       </section>
 
       {/* 3rd row */}
-      <section className="mt-4 flex gap-4">
-        {/* <TopStates className="flex h-52 items-center gap-4" /> */}
+      <section className="my-4 h-60 flex gap-4">
+        <Card heading={"Chats"} paragraph={"2 unread messages"} chats/>
+        <TopStates />
+        <NewDeals/>
       </section>
     </section>
   );

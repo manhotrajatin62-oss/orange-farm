@@ -5,76 +5,138 @@ const TopStates = () => {
   const options = {
     chart: {
       type: "bar",
+      backgroundColor: "transparent",
+      height: 220,
+      width: 250,
     },
-    subtitle: {
-      text:
-        "Source: <a " +
-        'href="https://en.wikipedia.org/wiki/List_of_continents_and_continental_subregions_by_population"' +
-        'target="_blank">Wikipedia.org</a>',
+
+    title: {
+      text: "Top states",
+      align: "left",
+      style: {
+        fontWeight: "600",
+        fontSize: "1.1rem",
+        color: "black",
+      },
     },
+
     xAxis: {
-      categories: ["Africa", "America", "Asia", "Europe"],
-      title: {
-        text: null,
-      },
-      gridLineWidth: 1,
+      categories: ["NY", "MA", "NH", "OR"],
       lineWidth: 0,
-    },
-    yAxis: {
-      min: 0,
-      title: {
-        text: "Population (millions)",
-        align: "high",
-      },
+      tickWidth: 0,
       labels: {
-        overflow: "justify",
-      },
-      gridLineWidth: 0,
-    },
-    tooltip: {
-      valueSuffix: " millions",
-    },
-    plotOptions: {
-      bar: {
-        borderRadius: "50%",
-        dataLabels: {
-          enabled: true,
+        style: {
+          fontWeight: "600",
+          color: "black",
         },
-        groupPadding: 0.1,
       },
     },
-    legend: {
-      layout: "vertical",
-      align: "right",
-      verticalAlign: "top",
-      x: -40,
-      y: 80,
-      floating: true,
-      borderWidth: 1,
-      backgroundColor: "var(--highcharts-background-color, #ffffff)",
-      shadow: true,
+
+    yAxis: {
+      visible: false,
     },
+
+    legend: {
+      enabled: false,
+    },
+
+    tooltip: {
+      enabled: false,
+    },
+
     credits: {
       enabled: false,
     },
+
+    plotOptions: {
+      bar: {
+        borderRadius: 8,
+        pointPadding: 0.1,
+        groupPadding: 0,
+        dataLabels: {
+          enabled: true,
+          align: "right",
+          formatter: function () {
+            return this.y >= 1000 ? this.y / 1000 + "k" : this.y;
+          },
+          style: {
+            fontWeight: "600",
+            color: "black",
+          },
+        },
+      },
+    },
+
     series: [
       {
-        name: "Year 1990",
-        data: [632, 727, 3202, 721],
-      },
-      {
-        name: "Year 2000",
-        data: [814, 841, 3714, 726],
-      },
-      {
-        name: "Year 2021",
-        data: [1393, 1031, 4695, 745],
+        data: [
+          {
+            y: 120000,
+            color: {
+              linearGradient: {
+                x1: 0,
+                y1: 1,
+                x2: 0,
+                y2: 0,
+              },
+              stops: [
+                [0, "#FFCD71"],
+                [1, "#FFFFFF"],
+              ],
+            },
+          },
+          {
+            y: 80000,
+            color: {
+              linearGradient: {
+                x1: 0,
+                y1: 1,
+                x2: 0,
+                y2: 0,
+              },
+              stops: [
+                [0, "#FFCD71"],
+                [1, "#FFFFFF"],
+              ],
+            },
+          },
+          {
+            y: 70000,
+            color: {
+              linearGradient: {
+                x1: 0,
+                y1: 1,
+                x2: 0,
+                y2: 0,
+              },
+              stops: [
+                [0, "#FFCD71"],
+                [1, "#FFFFFF"],
+              ],
+            },
+          },
+          {
+            y: 50000,
+            color: {
+              linearGradient: {
+                x1: 0,
+                y1: 1,
+                x2: 0,
+                y2: 0,
+              },
+              stops: [
+                [0, "#FFCD71"],
+                [1, "#FFFFFF"],
+              ],
+            },
+          },
+        ],
       },
     ],
   };
 
   return (
-    <section className="mt-4 flex h-full w-[20rem] flex-col gap-2 rounded-2xl bg-white p-5 text-black">
+    <section className="rounded-2xl grow bg-white pl-4 pt-4 text-black">
       <div className="mx-auto">
         <HighChartsReact highcharts={HighCharts} options={options} />
       </div>
