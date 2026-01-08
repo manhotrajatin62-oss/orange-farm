@@ -1,57 +1,54 @@
-import { AllReports, Collapse, Conversations, Customers, Dashboard, Deals, Dropdown, Export, Geography, Search } from "../Icons";
+import {
+  AllReports,
+  Collapse,
+  Conversations,
+  Customers,
+  Dashboard,
+  Deals,
+  Dropdown,
+  Export,
+  Geography,
+  Search,
+} from "../Icons";
 
 const SidebarNav = () => {
   const sidebarItems = [
     {
-      svg: (
-        <Dashboard/>
-      ),
+      svg: <Dashboard />,
       title: "Dashboard",
     },
     {
-      svg: (
-       <Customers/>
-      ),
+      svg: <Customers />,
       title: "Customers",
     },
     {
-      svg: (
-        <AllReports/>
-      ),
+      svg: <AllReports />,
       title: "All reports",
     },
     {
-      svg: (
-      <Geography/>
-      ),
+      svg: <Geography />,
       title: "Geography",
     },
     {
-      svg: (
-       <Conversations/>
-      ),
+      svg: <Conversations />,
       title: "Conversations",
     },
     {
-      svg: (
-        <Deals/>
-      ),
+      svg: <Deals />,
       title: "Deals",
     },
     {
-      svg: (
-       <Export/>
-      ),
+      svg: <Export />,
       title: "Export",
     },
   ];
 
   return (
-    <section className="relative flex flex-1 flex-col gap-2 p-2">
+    <section className="relative flex flex-col gap-2 p-2">
       {/* search input */}
       <div className="h-13 px-3 pb-3">
         <div className="flex h-10 items-center gap-2 rounded-[1.25rem] border border-[#F1F1F1] px-4 py-3">
-          <Search/>
+          <Search />
 
           <input
             placeholder="Search"
@@ -74,16 +71,14 @@ const SidebarNav = () => {
               >
                 {item?.svg}
                 <h2>{item?.title}</h2>
-                {item?.title === "Customers" && (
-                 <Dropdown/>
-                )}
+                {item?.title === "Customers" && <Dropdown />}
               </div>
             );
           })
         : null}
 
       {/* collapse */}
-      <Collapse/>
+      <Collapse />
     </section>
   );
 };

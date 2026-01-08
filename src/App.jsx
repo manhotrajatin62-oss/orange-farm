@@ -1,22 +1,15 @@
-import Sidebar from "./components/sidebar/Sidebar"
-import Dashboard from "./pages/dashboard/Dashboard"
+import Sidebar from "./components/sidebar/Sidebar";
+import Dashboard from "./pages/dashboard/Dashboard";
 
 const App = () => {
   return (
     <>
-    <header>
-      <Sidebar/>
-    </header>
-
-    <main>
-       <Dashboard/>
-    </main>
-
-    <footer>
-
-    </footer>
+      <main>
+        <Sidebar />
+        <Dashboard />
+      </main>
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
