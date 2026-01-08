@@ -207,7 +207,7 @@ export const Dropdown = () => (
 export const Collapse = ({toggleSidebar,setToggleSidebar}) => (
   <svg
     onClick={()=>setToggleSidebar(prev => !prev)}
-    className={`${!toggleSidebar ? "rotate-0" : "rotate-180"}  absolute -right-1.5 bottom-0 cursor-pointer`}
+    className={`${!toggleSidebar ? "rotate-0" : "rotate-180"} hidden lg:block  absolute -right-1.5 bottom-0 cursor-pointer`}
     width="24"
     height="24"
     viewBox="0 0 24 24"

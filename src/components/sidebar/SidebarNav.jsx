@@ -44,7 +44,7 @@ const SidebarNav = ({ toggleSidebar, setToggleSidebar }) => {
   ];
 
   return (
-    <section className="relative flex flex-col gap-2 p-2">
+    <section className="relative h-80 overflow-scroll lg:h-auto lg:overflow-hidden flex flex-col gap-2 p-2">
       {/* search input */}
       <div className={`${toggleSidebar ? "px-1" : "px-3"} h-13 w-fit pb-3`}>
         <div className="flex h-10 items-center gap-2 rounded-[1.25rem] border border-[#F1F1F1] px-4 py-3">

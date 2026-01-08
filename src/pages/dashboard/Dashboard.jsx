@@ -31,9 +31,9 @@ const Dashboard = () => {
   ];
 
   return (
-    <section className={`${toggleSidebar ? "ml-26" : "ml-68"} transition-all duration-300  mt-4 mr-4 `}>
+    <section className={`${toggleSidebar ? "lg:ml-26" : "lg:ml-68"} ml-4 transition-all duration-300  mt-4 mr-4 `}>
       {/* 1st row */}
-      <section className="flex h-52 flex-wrap items-center gap-4">
+      <section className="flex lg:h-52 mt-10 lg:mt-0 flex-wrap items-center gap-4">
         <Card
           heading={"Revenues"}
           value={"15%"}
@@ -50,11 +50,11 @@ const Dashboard = () => {
       </section>
 
       {/* 2nd row */}
-      <section className="mt-4 flex-wrap flex gap-4">
+      <section className="mt-4 flex-wrap lg:flex-nowrap flex gap-4">
         <Customers />
         <section className="flex flex-col gap-4">
           <GrowthChart />
-          <section className="flex flex-wrap h-32 gap-4">
+          <section className="flex flex-wrap lg:flex-nowrap h-32 gap-4">
             {miniCard?.length > 0
               ? miniCard?.map((item) => {
                   return <MiniCard key={item?.heading} item={item} />;
@@ -65,7 +65,7 @@ const Dashboard = () => {
       </section>
 
       {/* 3rd row */}
-      <section className="my-4 flex flex-wrap h-60 gap-4">
+      <section className="my-4 flex flex-wrap lg:flex-nowrap lg:h-60 gap-4">
         <Card heading={"Chats"} paragraph={"2 unread messages"} chats />
         <TopStates />
         <NewDeals />

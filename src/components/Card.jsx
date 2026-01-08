@@ -28,15 +28,15 @@ const Card = ({ heading, value, paragraph, link, chats }) => {
     <section
       className={`flex h-full grow flex-col ${chats ? "" : "gap-2"} rounded-2xl bg-white p-5 text-black`}
     >
-      <h1 className={`${!chats ? "h-10 pb-4" : ""} text-lg font-semibold`}>
+      <h1 className={`${!chats ? "h-10 pb-4" : ""}  lg:text-lg font-semibold`}>
         {heading}
       </h1>
       {value && (
-        <h2 className="flex h-14.5 w-32.25 items-center gap-2 text-4xl font-semibold">
+        <h2 className="flex h-14.5 w-32.25 items-center gap-2 text-3xl lg:text-4xl font-semibold">
           {value} {heading === "Revenues" && <RevenueArrow />}
         </h2>
       )}
-      <p className={`${chats ? "text-sm" : "text-base"} text-dark-grey`}>
+      <p className={`${chats ? "text-sm" : "text-sm lg:text-base"} text-dark-grey`}>
         {paragraph}
       </p>
       {link && (

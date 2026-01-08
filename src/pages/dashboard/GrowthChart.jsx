@@ -9,7 +9,11 @@ const GrowthChart = () => {
       height:200,
        backgroundColor: "transparent",
       spacing: [20, 20, 20, 20],
-      width:440
+      width:440,
+    //   scrollablePlotArea: {
+    //   minWidth: 0,
+    //   scrollPositionY: 0
+    // }
     },
 
     title: {
@@ -105,9 +109,9 @@ const GrowthChart = () => {
   };
 
   return (
-    <section className="rounded-2xl pt-5 px-5 bg-white text-black">
+    <section className="rounded-2xl w-72 pt-5 lg:w-fit px-5 bg-white text-black">
       <div className="flex items-center justify-between">
-        <h1 className=" pb-0 text-center text-lg font-semibold" >Growth</h1>
+        <h1 className=" text-center text-lg font-semibold" >Growth</h1>
         <span className="text-sm cursor-pointer flex items-center gap-1">
           Yearly
           <CustomersDropdown/>
