@@ -26,7 +26,7 @@ const Card = ({ heading, value, paragraph, link, chats }) => {
 
   return (
     <section
-      className={`flex h-full  grow flex-col ${chats ? "" : "gap-2"} rounded-2xl bg-white p-5 text-black`}
+      className={`flex h-full grow flex-col ${chats ? "" : "gap-2"} rounded-2xl bg-white p-5 text-black`}
     >
       <h1 className={`${!chats ? "h-10 pb-4" : ""} text-lg font-semibold`}>
         {heading}

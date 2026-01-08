@@ -1,13 +1,16 @@
 import Sidebar from "./components/sidebar/Sidebar";
+import ContextProvider from "./context/Context";
 import Dashboard from "./pages/dashboard/Dashboard";
 
 const App = () => {
   return (
     <>
-      <main>
-        <Sidebar />
-        <Dashboard />
-      </main>
+      <ContextProvider>
+        <main>
+          <Sidebar />
+          <Dashboard />
+        </main>
+      </ContextProvider>
     </>
   );
 };

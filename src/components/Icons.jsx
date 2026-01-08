@@ -204,9 +204,10 @@ export const Dropdown = () => (
   </svg>
 );
 
-export const Collapse = () => (
+export const Collapse = ({toggleSidebar,setToggleSidebar}) => (
   <svg
-    className="absolute -right-1.5 bottom-0 cursor-pointer"
+    onClick={()=>setToggleSidebar(prev => !prev)}
+    className={`${!toggleSidebar ? "rotate-0" : "rotate-180"}  absolute -right-1.5 bottom-0 cursor-pointer`}
     width="24"
     height="24"
     viewBox="0 0 24 24"
@@ -322,8 +323,8 @@ export const CustomersDropdown = () => (
     <path
       d="M3.5 5.25L7 8.75L10.5 5.25"
       stroke="#7D7D7D"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -339,9 +340,9 @@ export const CustomersMessage = () => (
     <path
       d="M2 13.3333L2.86667 10.7333C1.31733 8.442 1.916 5.48533 4.26667 3.81733C6.61733 2.15 9.99333 2.28666 12.1633 4.13733C14.3333 5.98866 14.6267 8.98133 12.8493 11.138C11.072 13.2947 7.77267 13.948 5.13333 12.6667L2 13.3333Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -357,9 +358,9 @@ export const CustomersStar = () => (
     <path
       d="M7.99997 11.8333L3.8853 13.9967L4.6713 9.41466L1.33797 6.17L5.93797 5.50333L7.9953 1.33466L10.0526 5.50333L14.6526 6.17L11.3193 9.41466L12.1053 13.9967L7.99997 11.8333Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -375,9 +376,9 @@ export const CustomersPencil = () => (
     <path
       d="M9.00001 4.33333L11.6667 7M2.66667 13.3333H5.33334L12.3333 6.33333C12.5084 6.15824 12.6473 5.95037 12.7421 5.72159C12.8369 5.49282 12.8856 5.24762 12.8856 5C12.8856 4.75238 12.8369 4.50718 12.7421 4.2784C12.6473 4.04963 12.5084 3.84176 12.3333 3.66666C12.1582 3.49157 11.9504 3.35268 11.7216 3.25791C11.4928 3.16315 11.2476 3.11438 11 3.11438C10.7524 3.11438 10.5072 3.16315 10.2784 3.25791C10.0496 3.35268 9.84177 3.49157 9.66667 3.66666L2.66667 10.6667V13.3333Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -405,23 +406,23 @@ export const CustomersOptions = () => (
     <path
       d="M7.33334 8C7.33334 8.17681 7.40358 8.34638 7.52861 8.4714C7.65363 8.59643 7.8232 8.66666 8.00001 8.66666C8.17682 8.66666 8.34639 8.59643 8.47141 8.4714C8.59644 8.34638 8.66668 8.17681 8.66668 8C8.66668 7.82319 8.59644 7.65362 8.47141 7.52859C8.34639 7.40357 8.17682 7.33333 8.00001 7.33333C7.8232 7.33333 7.65363 7.40357 7.52861 7.52859C7.40358 7.65362 7.33334 7.82319 7.33334 8Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M7.33334 12.6667C7.33334 12.8435 7.40358 13.013 7.52861 13.1381C7.65363 13.2631 7.8232 13.3333 8.00001 13.3333C8.17682 13.3333 8.34639 13.2631 8.47141 13.1381C8.59644 13.013 8.66668 12.8435 8.66668 12.6667C8.66668 12.4899 8.59644 12.3203 8.47141 12.1953C8.34639 12.0702 8.17682 12 8.00001 12C7.8232 12 7.65363 12.0702 7.52861 12.1953C7.40358 12.3203 7.33334 12.4899 7.33334 12.6667Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M7.33334 3.33333C7.33334 3.51014 7.40358 3.67971 7.52861 3.80474C7.65363 3.92976 7.8232 4 8.00001 4C8.17682 4 8.34639 3.92976 8.47141 3.80474C8.59644 3.67971 8.66668 3.51014 8.66668 3.33333C8.66668 3.15652 8.59644 2.98695 8.47141 2.86193C8.34639 2.7369 8.17682 2.66666 8.00001 2.66666C7.8232 2.66666 7.65363 2.7369 7.52861 2.86193C7.40358 2.98695 7.33334 3.15652 7.33334 3.33333Z"
       stroke="#734A00"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -441,7 +442,7 @@ export const ChatOnline = ({ className }) => (
       r="3"
       fill="#EB5050"
       stroke="#FFF7E8"
-      stroke-width="2"
+      strokeWidth="2"
     />
   </svg>
 );
@@ -457,9 +458,9 @@ export const NewDealsPlus = () => (
     <path
       d="M15 12H9M12 9V15M12 3C19.2 3 21 4.8 21 12C21 19.2 19.2 21 12 21C4.8 21 3 19.2 3 12C3 4.8 4.8 3 12 3Z"
       stroke="#FFA500"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );

@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import Card from "../../components/Card";
 import Customers from "./Customers";
 import GrowthChart from "./GrowthChart";
@@ -5,8 +6,12 @@ import MiniCard from "./MiniCard";
 import NewDeals from "./NewDeals";
 import QuarterGoal from "./QuarterGoal";
 import TopStates from "./TopStates";
+import { Context } from "../../context/Context";
 
 const Dashboard = () => {
+
+   const {toggleSidebar} = useContext(Context)
+
   const miniCard = [
     {
       heading: "Top month",
@@ -26,9 +31,9 @@ const Dashboard = () => {
   ];
 
   return (
-    <section className="mt-4 mr-4 ml-68">
+    <section className={`${toggleSidebar ? "ml-26" : "ml-68"} transition-all duration-300  mt-4 mr-4 `}>
       {/* 1st row */}
-      <section className="flex h-52 items-center gap-4">
+      <section className="flex h-52 flex-wrap items-center gap-4">
         <Card
           heading={"Revenues"}
           value={"15%"}
@@ -45,11 +50,11 @@ const Dashboard = () => {
       </section>
 
       {/* 2nd row */}
-      <section className="mt-4 flex gap-4">
+      <section className="mt-4 flex-wrap flex gap-4">
         <Customers />
         <section className="flex flex-col gap-4">
           <GrowthChart />
-          <section className="flex h-32 gap-4">
+          <section className="flex flex-wrap h-32 gap-4">
             {miniCard?.length > 0
               ? miniCard?.map((item) => {
                   return <MiniCard key={item?.heading} item={item} />;
@@ -60,10 +65,10 @@ const Dashboard = () => {
       </section>
 
       {/* 3rd row */}
-      <section className="my-4 h-60 flex gap-4">
-        <Card heading={"Chats"} paragraph={"2 unread messages"} chats/>
+      <section className="my-4 flex flex-wrap h-60 gap-4">
+        <Card heading={"Chats"} paragraph={"2 unread messages"} chats />
         <TopStates />
-        <NewDeals/>
+        <NewDeals />
       </section>
     </section>
   );
