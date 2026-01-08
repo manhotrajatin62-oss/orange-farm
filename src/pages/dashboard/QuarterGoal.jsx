@@ -70,7 +70,7 @@ const QuarterGoal = () => {
       </div>
 
       <div className="absolute bottom-5 left-[50%] flex h-[4.6631rem] translate-x-[-50%] items-end">
-        <button className="text-dark-orange flex cursor-pointer items-center gap-1 whitespace-nowrap">
+        <button className="text-dark-orange text-sm flex cursor-pointer items-center gap-1 whitespace-nowrap">
           All goals
           <RightArrow />
         </button>

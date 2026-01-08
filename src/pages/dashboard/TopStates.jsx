@@ -6,9 +6,6 @@ const TopStates = () => {
     chart: {
       type: "bar",
     },
-    title: {
-      text: "Historic World Population by Region",
-    },
     subtitle: {
       text:
         "Source: <a " +

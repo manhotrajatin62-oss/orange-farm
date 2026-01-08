@@ -9,7 +9,7 @@ const Card = ({ heading, value, paragraph, link, className }) => {
       </h2>
       <p className="text-dark-grey">{paragraph}</p>
       <div className="flex h-[4.6631rem] items-end">
-        <button className="text-dark-orange flex cursor-pointer items-center gap-1 whitespace-nowrap">
+        <button className="text-dark-orange text-sm flex cursor-pointer items-center gap-1 whitespace-nowrap">
           {link} <RightArrow />
         </button>
       </div>

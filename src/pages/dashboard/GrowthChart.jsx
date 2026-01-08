@@ -1,80 +1,119 @@
 import HighCharts from "highcharts";
 import HighChartsReact from "highcharts-react-official";
+import { CustomersDropdown } from "../../components/Icons";
 
 const GrowthChart = () => {
   const options = {
     chart: {
-      type: "areaspline",
+      type: "areaspline", 
+      height:200,
+       backgroundColor: "transparent",
+      spacing: [20, 20, 20, 20],
+      width:440
     },
+
     title: {
-      text: "Moose and deer hunting in Norway, 2000 - 2024",
-    },
-    subtitle: {
-      text: 'Source: <a href="https://www.ssb.no/jord-skog-jakt-og-fiskeri/jakt" target="_blank">SSB</a>',
-    },
-    legend: {
-      layout: "vertical",
+      text: "",
       align: "left",
-      verticalAlign: "top",
-      x: 120,
-      y: 70,
-      floating: true,
-      borderWidth: 1,
-      backgroundColor: "var(--highcharts-background-color, #ffffff)",
-    },
-    xAxis: {
-      // Highlight the last years where moose hunting quickly deminishes
-      plotBands: [
-        {
-          from: 2020,
-          to: 2023,
-          color: "rgba(68, 170, 213, .2)",
-        },
-      ],
-    },
-    yAxis: {
-      title: {
-        text: "Quantity",
+      style: {
+        fontSize: "1.5rem",
       },
     },
-    tooltip: {
-      shared: true,
-      headerFormat: "<b>Hunting season starting autumn {point.x}</b><br>",
+
+    xAxis: {
+       tickLength: 0,
+      lineColor: "transparent",
+      min: 2016,
+      max: 2023,
+      labels: {
+        style: { color: "#6B7280" },
+      },
+      title: {
+        enabled: false,
+      },
+      gridLineWidth: 2,
     },
+
+    yAxis: {
+      min: 0,
+      max: 100000,
+      tickPositions : [0, 10000, 20000, 50000, 100000],
+       gridLineColor: "#F3F4F6",
+      gridLineWidth: 1,
+      title: {
+        enabled: false,
+      },  
+      labels: {
+        style: { color: "#6B7280" },
+      },
+    },
+
+    tooltip: {
+      enabled: false,
+    },
+
     credits: {
       enabled: false,
     },
+
+    legend: {
+      enabled: false,
+    },
+
     plotOptions: {
       series: {
-        pointStart: 2000,
+        lineWidth: 1,
+        pointStart: 2016,
+        color: "#22C55E",
+        marker: {
+          enabled: false,
+          states: {
+            hover: {
+              enabled: false,
+            },
+          },
+        },
       },
       areaspline: {
         fillOpacity: 0.5,
       },
+       area: {
+        fillOpacity: 0.3,
+      },
     },
+
     series: [
       {
-        name: "Moose",
+        type : "areaspline",
+        name: "",
+        fillColor: {
+            linearGradient: [0, 0, 0, 200],
+            stops: [
+              [0, "rgba(34,197,94,0.4)"],
+              [1, "rgba(34,197,94,0)"],
+            ],
+          },
         data: [
-          38000, 37300, 37892, 38564, 36770, 36026, 34978, 35657, 35620, 35971,
-          36409, 36435, 34643, 34956, 33199, 31136, 30835, 31611, 30666, 30319,
-          31766, 29278, 27487, 26007,
+          6000, 10000, 20000, 30000, 55000, 9000, 14000, 55000, 100000
         ],
-      },
-      {
-        name: "Deer",
-        data: [
-          22534, 23599, 24533, 25195, 25896, 27635, 29173, 32646, 35686, 37709,
-          39143, 36829, 35031, 36202, 35140, 33718, 37773, 42556, 43820, 46445,
-          50048, 52804, 49317, 52490,
-        ],
+        dashStyle: "shortdash",
+        marker: {
+          enabled: false,
+        },
       },
     ],
   };
 
   return (
-    <section className="mt-4 flex h-full w-[20rem] flex-col gap-2 rounded-2xl bg-white p-5 text-black">
-      <div className="mx-auto">
+    <section className="rounded-2xl w-fit h-fit pt-5 px-5 bg-white text-black">
+      <div className="flex items-center justify-between">
+        <h1 className=" pb-0 text-center text-lg font-semibold" >Growth</h1>
+        <span className="text-sm flex items-center gap-1">
+          Yearly
+          <CustomersDropdown/>
+        </span>
+      </div>
+      <div className="mx-auto ">
         <HighChartsReact highcharts={HighCharts} options={options} />
       </div>
     </section>

@@ -1,9 +1,29 @@
 import Card from "../../components/Card";
+import Customers from "./Customers";
 import GrowthChart from "./GrowthChart";
+import MiniCard from "./MiniCard";
 import QuarterGoal from "./QuarterGoal";
 import TopStates from "./TopStates";
 
 const Dashboard = () => {
+  const miniCard = [
+    {
+      heading: "Top month",
+      body: "November",
+      subtitle: "2019",
+    },
+    {
+      heading: "Top year",
+      body: "2023",
+      subtitle: "96K sold so far",
+      color: "grey",
+    },
+    {
+      heading: "Top buyer",
+      buyer: true,
+    },
+  ];
+
   return (
     <section className="mt-4 mr-4 ml-68">
       {/* 1st row */}
@@ -24,13 +44,23 @@ const Dashboard = () => {
       </section>
 
       {/* 2nd row */}
-      <section className="flex h-52 items-center gap-4">
-        <GrowthChart />
+      <section className="mt-4 flex gap-4">
+        <Customers />
+        <section className="flex flex-col gap-4">
+          <GrowthChart />
+          <section className="flex h-32 gap-4">
+            {miniCard?.length > 0
+              ? miniCard?.map((item) => {
+                  return <MiniCard key={item?.heading} item={item} />;
+                })
+              : null}
+          </section>
+        </section>
       </section>
 
       {/* 3rd row */}
-      <section>
-        <TopStates className="flex h-52 items-center gap-4" />
+      <section className="mt-4 flex gap-4">
+        {/* <TopStates className="flex h-52 items-center gap-4" /> */}
       </section>
     </section>
   );
