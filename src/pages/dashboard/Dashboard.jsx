@@ -9,8 +9,7 @@ import TopStates from "./TopStates";
 import { Context } from "../../context/Context";
 
 const Dashboard = () => {
-
-   const {toggleSidebar} = useContext(Context)
+  const { toggleSidebar } = useContext(Context);
 
   const miniCard = [
     {
@@ -31,9 +30,11 @@ const Dashboard = () => {
   ];
 
   return (
-    <section className={`${toggleSidebar ? "lg:ml-26" : "lg:ml-68"} ml-4 transition-all duration-300  mt-4 mr-4 `}>
+    <section
+      className={`${toggleSidebar ? "lg:ml-26" : "lg:ml-68"} mt-4 mr-4 ml-4 transition-all duration-300`}
+    >
       {/* 1st row */}
-      <section className="flex lg:h-52 mt-10 lg:mt-0 flex-wrap items-center gap-4">
+      <section className="mt-10 flex flex-wrap items-center gap-4 lg:mt-0 xl:h-52">
         <Card
           heading={"Revenues"}
           value={"15%"}
@@ -50,11 +51,11 @@ const Dashboard = () => {
       </section>
 
       {/* 2nd row */}
-      <section className="mt-4 flex-wrap lg:flex-nowrap flex gap-4">
+      <section className="mt-4 flex flex-wrap gap-4 xl:flex-nowrap">
         <Customers />
-        <section className="flex flex-col gap-4">
+        <section className="flex w-80 sm:w-full xl:w-fit grow xl:grow-0 flex-col gap-4">
           <GrowthChart />
-          <section className="flex flex-wrap lg:flex-nowrap h-32 gap-4">
+          <section className="flex flex-wrap gap-4 lg:h-32 lg:flex-nowrap">
             {miniCard?.length > 0
               ? miniCard?.map((item) => {
                   return <MiniCard key={item?.heading} item={item} />;
@@ -65,7 +66,7 @@ const Dashboard = () => {
       </section>
 
       {/* 3rd row */}
-      <section className="my-4 flex flex-wrap lg:flex-nowrap lg:h-60 gap-4">
+      <section className="my-4 flex flex-wrap gap-4 sm:h-60 sm:items-stretch   xl:flex-nowrap">
         <Card heading={"Chats"} paragraph={"2 unread messages"} chats />
         <TopStates />
         <NewDeals />

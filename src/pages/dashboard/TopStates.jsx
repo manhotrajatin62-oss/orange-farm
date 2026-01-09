@@ -7,7 +7,32 @@ const TopStates = () => {
       type: "bar",
       backgroundColor: "transparent",
       height: 220,
-      width: 250,
+      // width: 250,
+    },
+
+    responsive: {
+      rules: [
+        {
+          condition: {
+            maxWidth: 1024,
+          },
+          chartOptions: {
+            chart: {
+              width: 300,
+            },
+          },
+        },
+        {
+          condition: {
+            minWidth: 1024,
+          },
+          chartOptions: {
+            chart: {
+              width: 250,
+            },
+          },
+        },
+      ],
     },
 
     title: {
@@ -136,7 +161,7 @@ const TopStates = () => {
   };
 
   return (
-    <section className="rounded-2xl grow bg-white pl-4 pt-4 text-black">
+    <section className="grow w-65 rounded-2xl bg-white pt-4 pl-4 text-black">
       <div className="mx-auto">
         <HighChartsReact highcharts={HighCharts} options={options} />
       </div>

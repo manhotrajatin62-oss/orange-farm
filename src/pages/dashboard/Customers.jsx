@@ -37,7 +37,7 @@ const Customers = () => {
   ];
 
   return (
-    <section className="flex min-h-full grow  lg:min-w-125 flex-col gap-4 rounded-2xl bg-white py-5 text-black">
+    <section className="flex min-h-full grow max-w-120 sm:max-w-full lg:max-w-full xl:min-w-120 flex-col gap-4 rounded-2xl bg-white py-5 text-black">
       {/* heading */}
       <div className="flex h-6 items-center justify-between px-6">
         <h1 className="lg:text-lg font-semibold">Customers</h1>
@@ -60,7 +60,7 @@ const Customers = () => {
                   <div className="flex gap-3">
                     <img src={item?.image} alt="customer" />
 
-                  <div className="flex h-8.5 lg:w-69 flex-col items-start gap-0.5">
+                  <div className="flex h-8.5 lg:w-69 xl:w-50 flex-col items-start gap-0.5">
                     <h3 className="text-sm font-semibold">{item?.name}</h3>
                     <h4 className="text-dark-grey text-xs">
                       {item?.title}
@@ -88,7 +88,7 @@ const Customers = () => {
                     </div>
                   </div>
 
-                  <BsThreeDotsVertical />
+                  <BsThreeDotsVertical className="block lg:hidden" />
                 </div>
               );
             })
